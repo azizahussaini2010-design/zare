@@ -1,0 +1,506 @@
+/* =========================
+   GENERAL SETTINGS
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #090611;
+    color: #fff;
+    font-family: 'Poppins', sans-serif;
+    overflow-x: hidden;
+}
+
+:root {
+    --purple: #a875ff;
+    --pink: #f3a6d8;
+    --light: #e9d9ff;
+    --dark: #090611;
+}
+
+section {
+    padding: 110px 8%;
+    text-align: center;
+}
+
+.section-label {
+    color: var(--pink);
+    font-size: 11px;
+    letter-spacing: 5px;
+    margin-bottom: 20px;
+}
+
+h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(36px, 6vw, 58px);
+    font-weight: 400;
+    margin-bottom: 25px;
+}
+
+p {
+    line-height: 1.9;
+}
+
+
+/* =========================
+   BACKGROUND STARS
+========================= */
+
+.stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+    background-image:
+        radial-gradient(2px 2px at 20% 30%, white, transparent),
+        radial-gradient(2px 2px at 80% 20%, #d5aaff, transparent),
+        radial-gradient(1px 1px at 50% 70%, white, transparent),
+        radial-gradient(2px 2px at 90% 80%, #ffb8e6, transparent),
+        radial-gradient(1px 1px at 10% 90%, white, transparent);
+    background-size: 250px 250px;
+    animation: starsMove 15s linear infinite;
+}
+
+@keyframes starsMove {
+    from {
+        transform: translateY(0);
+    }
+
+    to {
+        transform: translateY(-250px);
+    }
+}
+
+
+/* =========================
+   MUSIC BUTTON
+========================= */
+
+.music-button {
+    position: fixed;
+    top: 22px;
+    right: 22px;
+    z-index: 100;
+    background: rgba(168, 117, 255, 0.15);
+    border: 1px solid var(--purple);
+    color: white;
+    padding: 12px 20px;
+    border-radius: 30px;
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+    transition: 0.3s;
+}
+
+.music-button:hover {
+    background: var(--purple);
+    box-shadow: 0 0 25px #a875ff;
+    transform: scale(1.05);
+}
+
+
+/* =========================
+   HERO SECTION
+========================= */
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background:
+        radial-gradient(ellipse at center,
+        rgba(112, 54, 160, 0.25),
+        transparent 65%);
+    padding-top: 100px;
+}
+
+.small-heading {
+    font-size: 11px;
+    letter-spacing: 5px;
+    color: var(--pink);
+    margin-bottom: 30px;
+}
+
+.hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(55px, 10vw, 105px);
+    font-weight: 400;
+    line-height: 1.1;
+}
+
+.hero h1 span {
+    display: block;
+    color: var(--pink);
+    font-style: italic;
+    text-shadow: 0 0 35px rgba(243, 166, 216, 0.4);
+}
+
+.hero-description {
+    max-width: 520px;
+    margin: 30px auto;
+    color: #c9bdd8;
+    font-size: 14px;
+}
+
+.explore-button {
+    background: linear-gradient(120deg, #a875ff, #e18acb);
+    border: none;
+    padding: 16px 32px;
+    border-radius: 40px;
+    color: white;
+    font-family: inherit;
+    font-size: 13px;
+    cursor: pointer;
+    transition: 0.4s;
+    box-shadow: 0 0 25px rgba(168, 117, 255, 0.3);
+}
+
+.explore-button:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 35px rgba(243, 166, 216, 0.6);
+}
+
+.scroll-indicator {
+    position: absolute;
+    bottom: 30px;
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: #a99bb8;
+    animation: float 2s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+
+/* =========================
+   INTRODUCTION
+========================= */
+
+.introduction {
+    background: linear-gradient(
+        180deg,
+        transparent,
+        rgba(112, 54, 160, 0.12),
+        transparent
+    );
+}
+
+.introduction > p:not(.section-label) {
+    max-width: 650px;
+    margin: 15px auto;
+    color: #cfc3db;
+    font-size: 14px;
+}
+
+.highlight-text {
+    color: var(--pink) !important;
+    font-style: italic;
+    margin-top: 35px !important;
+}
+
+
+/* =========================
+   PHOTO GALLERY
+========================= */
+
+.gallery {
+    background: rgba(255, 255, 255, 0.015);
+}
+
+.photo-grid {
+    max-width: 1100px;
+    margin: 55px auto 0;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 22px;
+}
+
+.photo-card {
+    grid-column: span 2;
+    background: rgba(255, 255, 255, 0.045);
+    padding: 12px;
+    border: 1px solid rgba(201, 151, 255, 0.2);
+    border-radius: 15px;
+    transition: 0.4s;
+    overflow: hidden;
+}
+
+.photo-card:nth-child(4) {
+    grid-column: 2 / span 2;
+}
+
+.photo-card:nth-child(5) {
+    grid-column: 4 / span 2;
+}
+
+.photo-card img {
+    width: 100%;
+    height: 320px;
+    object-fit: cover;
+    border-radius: 10px;
+    transition: 0.5s;
+}
+
+.photo-card p {
+    color: var(--pink);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 21px;
+    padding: 15px 5px 5px;
+}
+
+.photo-card:hover {
+    transform: translateY(-10px);
+    border-color: var(--pink);
+    box-shadow: 0 10px 40px rgba(168, 117, 255, 0.2);
+}
+
+.photo-card:hover img {
+    transform: scale(1.04);
+}
+
+
+/* =========================
+   JOURNEY SECTION
+========================= */
+
+.journey {
+    background:
+        radial-gradient(circle at center,
+        rgba(112, 54, 160, 0.16),
+        transparent 70%);
+}
+
+.journey > p:not(.section-label) {
+    max-width: 700px;
+    margin: 0 auto;
+    color: #cfc3db;
+    font-size: 14px;
+}
+
+.qualities {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    max-width: 1000px;
+    margin: 55px auto 0;
+}
+
+.quality-card {
+    padding: 35px 20px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(168, 117, 255, 0.2);
+    border-radius: 18px;
+    transition: 0.4s;
+}
+
+.quality-card:hover {
+    background: rgba(168, 117, 255, 0.12);
+    transform: translateY(-8px);
+}
+
+.quality-card span {
+    font-size: 35px;
+    color: var(--pink);
+}
+
+.quality-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 27px;
+    font-weight: 400;
+    margin: 15px 0;
+}
+
+.quality-card p {
+    font-size: 12px;
+    color: #b9adc7;
+}
+
+
+/* =========================
+   PERSONAL LETTER
+========================= */
+
+.message {
+    background: linear-gradient(
+        180deg,
+        transparent,
+        rgba(168, 117, 255, 0.1),
+        transparent
+    );
+}
+
+.message h2 {
+    color: var(--pink);
+    font-style: italic;
+}
+
+.letter {
+    max-width: 700px;
+    margin: 40px auto 0;
+    padding: 45px;
+    text-align: left;
+    background: rgba(255, 255, 255, 0.035);
+    border: 1px solid rgba(243, 166, 216, 0.25);
+    border-radius: 20px;
+    box-shadow: 0 0 50px rgba(168, 117, 255, 0.08);
+}
+
+.letter p {
+    margin-bottom: 22px;
+    color: #d5c9df;
+    font-size: 14px;
+}
+
+.signature {
+    color: var(--pink) !important;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px !important;
+    font-style: italic;
+    margin-top: 35px;
+}
+
+
+/* =========================
+   FINAL SURPRISE
+========================= */
+
+.final-surprise {
+    min-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background:
+        radial-gradient(circle,
+        rgba(139, 77, 199, 0.2),
+        transparent 65%);
+}
+
+.final-surprise > p:not(.section-label) {
+    max-width: 500px;
+    color: #cfc3db;
+    font-size: 14px;
+}
+
+.big-star {
+    font-size: 100px;
+    color: #f3c5ff;
+    margin: 35px 0;
+    text-shadow: 0 0 25px #c48aff;
+    animation: starGlow 2s ease-in-out infinite alternate;
+}
+
+@keyframes starGlow {
+    from {
+        transform: scale(0.9) rotate(0deg);
+        text-shadow: 0 0 15px #a875ff;
+    }
+
+    to {
+        transform: scale(1.1) rotate(15deg);
+        text-shadow: 0 0 50px #f3a6d8;
+    }
+}
+
+.final-surprise h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 38px;
+    font-style: italic;
+    font-weight: 400;
+    color: var(--pink);
+}
+
+.ending {
+    margin-top: 25px;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+    text-align: center;
+    padding: 30px 15px;
+    background: rgba(255, 255, 255, 0.025);
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+footer p {
+    color: #a99bb8;
+    font-size: 11px;
+    margin: 5px;
+}
+
+
+/* =========================
+   MOBILE RESPONSIVENESS
+========================= */
+
+@media (max-width: 768px) {
+
+    section {
+        padding: 85px 6%;
+    }
+
+    .hero h1 {
+        font-size: 58px;
+    }
+
+    .photo-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+    }
+
+    .photo-card,
+    .photo-card:nth-child(4),
+    .photo-card:nth-child(5) {
+        grid-column: span 1;
+    }
+
+    .photo-card img {
+        height: 230px;
+    }
+
+    .photo-card:last-child {
+        grid-column: 1 / -1;
+        width: 70%;
+        justify-self: center;
+    }
+
+    .qualities {
+        grid-template-columns: 1fr;
+    }
+
+    .letter {
+        padding: 25px;
+    }
+
+    .music-button {
+        top: 12px;
+        right: 12px;
+        padding: 10px 15px;
+        font-size: 11px;
+    }
+
+    .small-heading {
+        letter-spacing: 3px;
+        font-size: 9px;
+    }
+}
